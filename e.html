@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamer Industrial — Catálogo Mayoreo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap');
+
+:root{
+  --k:#0A0F0C;
+  --k2:#0F1712;
+  --k3:#0D1510;
+  --panel:#14201A;
+  --r:#E4007C;
+  --gd:#2E7D1E;
+  --gl:#5CB82E;
+  --oro:#F5C518;
+  --c:#F0F7EE;
+  --bg:#0A0F0C;
+  --wa:#25D366;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:var(--sans);color:var(--c);min-height:100vh;overflow-x:hidden}
+@media(hover:none){body{cursor:auto}}
+
+/* ── CURSOR ── */
+#cs{position:fixed;z-index:9999;pointer-events:none;width:8px;height:8px;background:var(--r);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cr{position:fixed;z-index:9998;pointer-events:none;width:34px;height:34px;border:1.5px solid rgba(228,0,124,.4);border-radius:50%;transform:translate(-50%,-50%);transition:all .1s ease-out}
+@media(hover:none){#cs,#cr{display:none}}
+
+/* ── GRECA PREHISPÁNICA ── */
+/* Línea fina de oro debajo */
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;flex-direction:column;
+}
+.nav-inner{
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.2rem,4vw,3rem);
+  background:var(--k);
+}
+.nav-logo img{height:52px;object-fit:contain;display:block}
+.nav-center{
+  font-family:var(--sans);font-size:clamp(.68rem,1.3vw,.82rem);
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(240,247,238,.28);
+}
+@media(max-width:600px){.nav-center{display:none}}
+.nav-wa{
+  font-family:var(--sans);font-size:clamp(.72rem,1.4vw,.85rem);
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--r);
+  padding:.52rem clamp(.9rem,2vw,1.4rem);
+  text-decoration:none;transition:background .25s;white-space:nowrap;
+}
+.nav-wa:hover{background:var(--gd)}
+
+/* ══ PANTALLA SELECCIÓN ══════════════════════════ */
+#pantalla-seleccion{
+  min-height:100vh;
+  padding-top:calc(66px + 18px); /* nav + greca */
+  display:flex;flex-direction:column;
+  background:var(--bg);
+}
+
+/* Hero */
+.sel-hero{
+  flex:1;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  padding:clamp(2.5rem,5vw,5rem) clamp(1rem,4vw,3rem) clamp(2rem,3vw,3rem);
+  gap:clamp(1rem,2.5vw,2rem);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+/* Fondo con textura de códice */
+.sel-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(46,125,30,.1) 0%, transparent 65%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(46,125,30,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(46,125,30,.04) 40px);
+  pointer-events:none;
+}
+/* Esquinas decorativas prehispánicas */
+.sel-hero::after{
+  content:'';position:absolute;inset:1.5rem;
+  border:1px solid rgba(245,197,24,.08);
+  pointer-events:none;
+}
+.sel-corner{
+  position:absolute;width:24px;height:24px;
+  border-color:var(--oro);border-style:solid;opacity:.3;
+}
+.sel-corner-tl{top:1.5rem;left:1.5rem;border-width:2px 0 0 2px}
+.sel-corner-tr{top:1.5rem;right:1.5rem;border-width:2px 2px 0 0}
+.sel-corner-bl{bottom:1.5rem;left:1.5rem;border-width:0 0 2px 2px}
+.sel-corner-br{bottom:1.5rem;right:1.5rem;border-width:0 2px 2px 0}
+
+.sel-eyebrow{
+  font-family:var(--sans);font-size:clamp(.68rem,1.3vw,.8rem);
+  letter-spacing:.55em;text-transform:uppercase;
+  color:var(--oro);font-weight:500;opacity:.8;
+  display:flex;align-items:center;gap:.8rem;position:relative;z-index:1;
+}
+.sel-eyebrow::before,.sel-eyebrow::after{
+  content:'';width:28px;height:1px;background:var(--oro);opacity:.5;
+}
+.sel-logo-wrap{
+  position:relative;z-index:1;
+  width:100%;display:flex;justify-content:center;
+}
+.sel-logo-wrap img{
+  width:min(640px,85vw);height:auto;
+  object-fit:contain;display:block;margin:0 auto;
+  filter:drop-shadow(0 0 40px rgba(46,125,30,.3)) drop-shadow(0 4px 16px rgba(0,0,0,.4));
+}
+.sel-sub{
+  font-family:var(--sans);font-size:clamp(.95rem,1.8vw,1.1rem);
+  color:rgba(240,247,238,.4);font-weight:300;line-height:1.7;
+  position:relative;z-index:1;
+}
+.sel-sub strong{color:var(--oro);font-weight:500}
+.sel-hint{
+  font-family:var(--sans);font-size:clamp(.7rem,1.2vw,.8rem);
+  letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(240,247,238,.22);
+  display:flex;align-items:center;gap:.6rem;
+  position:relative;z-index:1;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.22}50%{opacity:.5}}
+.sel-hint::after{content:'↓';color:var(--gl);font-size:.9rem}
+
+/* Sección de catálogos */
+.sel-catalogs{
+  background:var(--k2);
+  border-top:1px solid rgba(245,197,24,.12);
+  padding:clamp(2rem,4vw,4rem) clamp(1rem,4vw,3rem);
+}
+.sel-catalogs-title{
+  font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.5rem);
+  font-weight:700;color:rgba(240,247,238,.25);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:clamp(1.5rem,3vw,2.5rem);
+  display:flex;align-items:center;gap:1rem;
+}
+.sel-catalogs-title::before{
+  content:'';width:6px;height:6px;
+  background:var(--oro);display:block;transform:rotate(45deg);flex-shrink:0;
+}
+.sel-catalogs-title::after{content:'';flex:1;height:1px;background:rgba(245,197,24,.12)}
+
+.sel-revistas{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1rem,2.5vw,2rem);
+  max-width:1000px;margin:0 auto;
+}
+@media(max-width:650px){.sel-revistas{grid-template-columns:1fr;max-width:360px}}
+
+/* Cards — con personalidad prehispánica */
+.revista-card{
+  cursor:pointer;position:relative;
+  background:var(--panel);
+  border:1px solid rgba(46,125,30,.18);
+  box-shadow:0 6px 30px rgba(0,0,0,.45);
+  transition:transform .38s var(--ease),box-shadow .38s,border-color .25s;
+  overflow:hidden;aspect-ratio:3/4;
+  display:flex;flex-direction:column;
+}
+.revista-card:hover{
+  transform:translateY(-10px) scale(1.018);
+  box-shadow:0 20px 55px rgba(0,0,0,.6),0 0 0 1px rgba(228,0,124,.3);
+  border-color:var(--r);
+}
+.revista-card:active{transform:scale(.97)}
+
+.rc-img{
+  flex:1;overflow:hidden;background:var(--k3);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.rc-img img{
+  width:100%;height:100%;object-fit:contain;padding:1rem;display:block;
+  transition:transform .7s var(--ease);
+}
+.revista-card:hover .rc-img img{transform:scale(1.08)}
+.rc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 45%,rgba(10,15,12,.85) 100%);
+}
+.rc-num{
+  position:absolute;bottom:-.05em;right:-.02em;
+  font-family:var(--serif);font-size:6rem;font-weight:900;
+  line-height:1;color:rgba(240,247,238,.04);
+  pointer-events:none;letter-spacing:-.04em;
+}
+/* Greca en lugar de línea simple */
+.rc-greca{height:6px;flex-shrink:0;background:repeating-linear-gradient(90deg,var(--gd) 0 5px,var(--r) 5px 9px,var(--gl) 9px 14px,var(--k) 14px 18px,var(--oro) 18px 20px,var(--k) 20px 24px)}
+
+.rc-info{
+  padding:clamp(.9rem,2vw,1.3rem);
+  background:var(--k);flex-shrink:0;
+  position:relative;
+}
+/* Esquinita decorativa */
+.rc-info::before{
+  content:'';position:absolute;top:0;left:0;
+  width:0;height:0;
+  border-style:solid;border-width:16px 16px 0 0;
+  border-color:var(--gd) transparent transparent transparent;
+  opacity:.4;
+}
+.rc-coleccion{
+  font-family:var(--sans);font-size:clamp(.6rem,1.1vw,.72rem);
+  letter-spacing:.4em;text-transform:uppercase;color:var(--r);
+  margin-bottom:.35rem;display:flex;align-items:center;gap:.35rem;
+}
+.rc-coleccion::before{content:'◆';font-size:.4rem;color:var(--oro)}
+.rc-nombre{
+  font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);
+  font-weight:900;line-height:.88;color:var(--c);letter-spacing:-.02em;
+}
+.rc-nombre i{font-style:normal;color:var(--gl)}
+.rc-sub{
+  font-family:var(--sans);font-size:clamp(.72rem,1.3vw,.85rem);
+  font-weight:300;color:rgba(240,247,238,.35);margin-top:.2rem;
+}
+.rc-cta{
+  display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;
+  font-family:var(--sans);font-size:clamp(.68rem,1.2vw,.8rem);
+  font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(240,247,238,.28);transition:color .2s;
+}
+.revista-card:hover .rc-cta{color:var(--oro)}
+.rc-cta::after{content:'→';transition:transform .2s}
+.revista-card:hover .rc-cta::after{transform:translateX(5px)}
+
+/* ══ PANTALLA CATÁLOGO ══════════════════════════ */
+#pantalla-catalogo{display:none;min-height:100vh;padding-top:106px}
+
+#btn-volver{
+  position:relative;top:auto;left:auto;right:auto;z-index:1;
+  background:var(--k2);border-bottom:1px solid rgba(245,197,24,.1);
+  border:none;cursor:pointer;
+  padding:.7rem clamp(1rem,3vw,2.5rem);
+  display:flex;align-items:center;gap:.65rem;
+  font-family:var(--sans);font-size:clamp(.75rem,1.4vw,.88rem);
+  font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(240,247,238,.4);transition:color .2s;width:100%;
+}
+#btn-volver:hover{color:var(--c)}
+.bv-sep{color:rgba(240,247,238,.18)}
+#cat-titulo-barra{color:var(--r);font-weight:700}
+
+/* Flechas grandes */
+#nav-flechas{
+  position:fixed;top:0;bottom:0;left:0;right:0;
+  pointer-events:none;z-index:150;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.flecha{
+  pointer-events:all;
+  width:clamp(62px,8vw,86px);height:clamp(62px,8vw,86px);
+  background:var(--r);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:3px;
+  transition:background .22s,transform .22s;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  position:relative;overflow:hidden;
+}
+/* Detalle prehispánico en las flechas */
+.flecha::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.05) 4px,rgba(255,255,255,.05) 5px);
+}
+.flecha:hover{background:var(--gd);transform:scale(1.08)}
+.flecha:active{transform:scale(.94)}
+.flecha span{
+  font-family:var(--sans);font-size:clamp(.52rem,1vw,.62rem);
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);line-height:1;position:relative;z-index:1;
+}
+.flecha.oculta{opacity:0;pointer-events:none}
+
+/* Paginador */
+#paginador{
+  position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);
+  z-index:151;display:flex;align-items:center;gap:.5rem;
+  background:rgba(10,15,12,.92);padding:.65rem 1.3rem;
+  border:1px solid rgba(245,197,24,.18);
+  pointer-events:none;backdrop-filter:blur(10px);
+}
+.pag-dot{width:8px;height:8px;border-radius:50%;background:rgba(240,247,238,.15);transition:all .25s;flex-shrink:0}
+.pag-dot.on{background:var(--r);width:22px;border-radius:4px}
+.pag-lbl{
+  font-family:var(--sans);font-size:clamp(.7rem,1.2vw,.8rem);
+  font-weight:600;color:rgba(240,247,238,.3);letter-spacing:.1em;margin-left:.3rem;
+}
+
+/* Stage */
+#stage{
+  padding:0;
+  display:flex;flex-direction:column;align-items:stretch;
+  background:var(--bg);min-height:100vh;
+}
+
+/* Hojas */
+.hoja{
+  width:100%;max-width:100%;
+  background:var(--panel);color:var(--c);
+  border:1px solid rgba(46,125,30,.14);
+  box-shadow:0 12px 60px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.3);
+  position:relative;display:none;
+  animation:hojaIn .45s var(--ease) both;
+}
+.hoja.vis{display:block}
+@keyframes hojaIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.folio{position:absolute;bottom:.8rem;right:1.2rem;z-index:5;font-family:var(--serif);font-size:.58rem;font-weight:700;color:rgba(240,247,238,.12);letter-spacing:.1em}
+.folio-l{right:auto;left:1.2rem}
+
+/* PORTADA */
+.h-portada{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 150px)}
+@media(max-width:640px){.h-portada{grid-template-columns:1fr;height:auto}}
+.port-txt{
+  padding:clamp(2rem,5vw,5rem) clamp(1.5rem,4vw,4rem) clamp(1.5rem,3vw,3rem);
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--k);border-right:1px solid rgba(245,197,24,.1);
+  position:relative;overflow:hidden;
+}
+/* Patrón de fondo sutil en la portada */
+.port-txt::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(46,125,30,.04) 30px),
+             repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(46,125,30,.04) 30px);
+}
+@media(max-width:640px){.port-txt{border-right:none;border-bottom:3px solid var(--gd)}}
+.port-ojo{
+  font-family:var(--sans);font-size:clamp(.65rem,1.3vw,.78rem);
+  letter-spacing:.42em;text-transform:uppercase;color:var(--oro);
+  margin-bottom:clamp(1rem,2vw,2rem);opacity:.8;
+  display:flex;align-items:center;gap:.7rem;position:relative;z-index:1;
+}
+.port-ojo::before{content:'◆';font-size:.45rem;color:var(--oro)}
+.port-titulo{display:flex;justify-content:flex-start;margin-bottom:.8rem;position:relative;z-index:1}
+.port-titulo img{max-width:min(360px,90%);width:100%;object-fit:contain;display:block}
+.port-coleccion{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.5rem);font-weight:900;color:var(--gl);letter-spacing:-.02em;margin-top:.3rem;position:relative;z-index:1}
+.port-sub{font-family:var(--serif);font-size:clamp(.9rem,1.8vw,1.4rem);font-style:italic;font-weight:300;color:rgba(240,247,238,.35);margin-top:.2rem;position:relative;z-index:1}
+.port-rule{
+  width:36px;height:4px;
+  background:linear-gradient(90deg,var(--r),var(--oro));
+  margin:clamp(1rem,2vw,2rem) 0;
+  position:relative;z-index:1;
+}
+.port-datos{display:flex;flex-direction:column;gap:.55rem;position:relative;z-index:1}
+.port-dato{font-family:var(--sans);font-size:clamp(.75rem,1.4vw,.9rem);color:rgba(240,247,238,.45);display:flex;align-items:center;gap:.5rem}
+.port-dato::before{content:'—';color:var(--gl);font-weight:700;flex-shrink:0}
+.port-year{font-family:var(--serif);font-size:clamp(3rem,7vw,7rem);font-weight:900;color:rgba(46,125,30,.06);letter-spacing:-.05em;line-height:1;margin-top:auto;text-align:right;position:relative;z-index:1}
+.port-img{background:var(--k3);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.port-img img{width:100%;height:100%;object-fit:contain;padding:clamp(1.5rem,3vw,3rem);display:block}
+.port-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--k) 0%,transparent 28%)}
+
+/* PRODUCTO */
+.h-prod{display:grid;grid-template-columns:52% 48%;height:calc(100vh - 150px)}
+.h-prod.flip{grid-template-columns:48% 52%}
+@media(max-width:640px){.h-prod,.h-prod.flip{grid-template-columns:1fr;height:auto}.h-prod.flip{direction:ltr}}
+
+.hp-img{position:relative;overflow:hidden;background:var(--k3);display:flex;align-items:center;justify-content:center}
+.hp-img img{width:100%;height:100%;object-fit:contain;padding:clamp(1.5rem,3vw,2.5rem);display:block;transition:transform 1s var(--ease)}
+.hoja.vis .hp-img img{animation:zoomIn 1.2s var(--ease) both}
+@keyframes zoomIn{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hp-bignum{position:absolute;bottom:-.06em;right:-.01em;font-family:var(--serif);font-size:min(20vw,14rem);font-weight:900;line-height:1;letter-spacing:-.05em;color:rgba(46,125,30,.06);pointer-events:none;user-select:none;z-index:1}
+.hp-tag{position:absolute;top:0;left:0;z-index:5;background:var(--r);color:#fff;font-family:var(--sans);font-size:clamp(.62rem,1.2vw,.75rem);font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.35rem 1rem}
+.hp-caption{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:clamp(2rem,4vw,3rem) clamp(1rem,2vw,2rem) clamp(1rem,2vw,1.8rem);background:linear-gradient(to top,rgba(0,0,0,.92) 0%,transparent 100%)}
+.hp-cap-ref{font-family:var(--sans);font-size:clamp(.62rem,1.1vw,.74rem);letter-spacing:.3em;text-transform:uppercase;color:var(--gl);display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.hp-cap-ref::before{content:'';width:8px;height:1px;background:var(--gl);display:block;flex-shrink:0}
+.hp-cap-nombre{font-family:var(--serif);font-size:clamp(1.5rem,3.5vw,2.8rem);font-weight:900;line-height:.88;color:#fff;letter-spacing:-.025em;text-transform:uppercase}
+
+.hp-txt{background:var(--k);border-left:1px solid rgba(245,197,24,.1);display:flex;flex-direction:column;overflow:hidden;color:var(--c)}
+.h-prod.flip .hp-txt{border-left:none;border-right:1px solid rgba(245,197,24,.1)}
+@media(max-width:640px){.hp-txt,.h-prod.flip .hp-txt{border-left:none;border-right:none;border-top:3px solid var(--gd)}}
+.hp-inner{display:flex;flex-direction:column;height:100%;animation:slideIn .45s .1s var(--ease) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+
+.hp-head{padding:clamp(.6rem,1.5vh,1.8rem) clamp(1.2rem,3vw,2.8rem) clamp(.5rem,1vh,1.2rem);border-bottom:1px solid rgba(245,197,24,.08);flex-shrink:0}
+.hp-ref{font-family:var(--sans);font-size:clamp(.62rem,1.1vw,.72rem);letter-spacing:.35em;text-transform:uppercase;color:rgba(240,247,238,.2);margin-bottom:.35rem}
+.hp-nombre{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;line-height:.85;color:var(--c);letter-spacing:-.03em;text-transform:uppercase}
+.hp-nombre em{display:block;font-style:italic;font-weight:300;color:var(--gl);-webkit-text-fill-color:var(--gl);text-transform:none;font-size:.78em}
+
+.hp-precio{padding:clamp(.5rem,1vh,1rem) clamp(1.2rem,3vw,2.8rem);border-bottom:1px solid rgba(245,197,24,.08);display:flex;align-items:baseline;gap:.4rem;flex-shrink:0}
+.hp-monto{font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:900;line-height:1;color:var(--gl);letter-spacing:-.03em}
+.hp-u{font-size:clamp(.9rem,1.6vw,1.1rem);color:rgba(240,247,238,.28);font-weight:300}
+.hp-nota{font-size:clamp(.68rem,1.2vw,.8rem);color:rgba(240,247,238,.2);margin-left:auto;line-height:1.55;text-align:right}
+
+.hp-col{padding:clamp(.4rem,.8vh,.7rem) clamp(1.2rem,3vw,2.8rem);border-bottom:1px solid rgba(245,197,24,.08);display:flex;align-items:center;gap:.8rem;flex-shrink:0}
+.hp-col-lbl{font-family:var(--sans);font-size:clamp(.68rem,1.2vw,.82rem);letter-spacing:.25em;text-transform:uppercase;color:rgba(240,247,238,.3);font-weight:400}
+.hp-swatches{display:flex;gap:.5rem}
+.sw{width:clamp(24px,3vw,32px);height:clamp(24px,3vw,32px);border-radius:50%;cursor:pointer;border:2px solid transparent;outline:2px solid transparent;outline-offset:3px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),outline-color .15s}
+.sw:hover{transform:scale(1.25)}
+.sw.on{outline-color:rgba(240,247,238,.65)}
+
+.hp-specs{padding:0 clamp(1.2rem,3vw,2.8rem);flex-shrink:0}
+.hp-specs-t{
+  font-family:var(--sans);font-size:clamp(.62rem,1.1vw,.72rem);
+  letter-spacing:.38em;text-transform:uppercase;
+  color:var(--oro);opacity:.5;
+  padding:clamp(.4rem,.8vh,.7rem) 0 clamp(.3rem,.6vh,.5rem);
+  border-bottom:1px solid rgba(245,197,24,.1);
+  display:flex;align-items:center;gap:.5rem;
+}
+.hp-specs-t::before{content:'◆';font-size:.4rem}
+.spec{display:grid;grid-template-columns:clamp(82px,8vw,105px) 1fr;border-bottom:1px solid rgba(245,197,24,.06)}
+.sk{padding:clamp(.3rem,.6vh,.5rem) 0;font-family:var(--sans);font-size:clamp(.65rem,1.1vw,.75rem);text-transform:uppercase;letter-spacing:.12em;color:rgba(240,247,238,.25)}
+.sv{padding:clamp(.3rem,.6vh,.5rem) 0 clamp(.3rem,.6vh,.5rem) .8rem;font-family:var(--sans);font-size:clamp(.85rem,1.5vw,1rem);color:rgba(240,247,238,.82);font-weight:300;border-left:1px solid rgba(245,197,24,.08)}
+
+.hp-desc{flex:1;padding:clamp(.4rem,.8vh,.8rem) clamp(1.2rem,3vw,2.8rem) 0;font-family:var(--sans);font-size:clamp(.8rem,1.4vw,.95rem);color:rgba(240,247,238,.35);line-height:1.6;font-weight:300}
+
+.hp-cta{padding:clamp(.5rem,1vh,1rem) clamp(1.2rem,3vw,2.8rem);border-top:1px solid rgba(245,197,24,.1);display:flex;align-items:center;gap:1rem;flex-shrink:0;flex-wrap:wrap}
+.hp-wa{display:inline-flex;align-items:center;gap:.5rem;background:var(--gd);color:#fff;font-family:var(--sans);font-size:clamp(.78rem,1.4vw,.92rem);font-weight:700;padding:clamp(.7rem,1.3vw,.9rem) clamp(1.2rem,2.5vw,1.8rem);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .22s}
+.hp-wa:hover{background:var(--gl);transform:translateY(-2px);box-shadow:0 6px 22px rgba(46,125,30,.35)}
+.hp-nota-c{font-size:clamp(.68rem,1.2vw,.8rem);color:rgba(240,247,238,.22);line-height:1.6}
+
+/* CONTACTO */
+.h-contacto{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 150px)}
+@media(max-width:640px){.h-contacto{grid-template-columns:1fr;height:auto}}
+.hc-img{background:var(--k3);overflow:hidden;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(245,197,24,.1)}
+@media(max-width:640px){.hc-img{border-right:none;border-bottom:3px solid var(--gd)}}
+.hc-img img{width:100%;height:100%;object-fit:contain;padding:clamp(1.5rem,3vw,3rem);display:block}
+.hc-info{background:var(--k);padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;gap:clamp(.9rem,1.8vw,1.4rem);border-left:5px solid var(--r);position:relative;overflow:hidden}
+.hc-info::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(46,125,30,.04) 30px),
+             repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(46,125,30,.04) 30px);
+}
+@media(max-width:640px){.hc-info{border-left:none;border-top:3px solid var(--r)}}
+.hci-ojo{font-family:var(--sans);font-size:clamp(.72rem,1.3vw,.85rem);letter-spacing:.45em;text-transform:uppercase;color:var(--r);font-weight:600;position:relative;z-index:1}
+.hci-titulo{font-family:var(--serif);font-size:clamp(2.5rem,6vw,5.5rem);font-weight:900;line-height:.85;letter-spacing:-.03em;color:var(--c);position:relative;z-index:1}
+.hci-titulo em{display:block;font-style:italic;font-weight:300;font-size:.85em;color:var(--r);-webkit-text-fill-color:var(--r)}
+.hci-rule{width:40px;height:4px;background:linear-gradient(90deg,var(--r),var(--oro));position:relative;z-index:1}
+.hci-items{display:flex;flex-direction:column;gap:.65rem;position:relative;z-index:1}
+.hci-item{font-family:var(--sans);font-size:clamp(.85rem,1.5vw,1rem);color:rgba(240,247,238,.48);display:flex;gap:.6rem}
+.hci-item strong{color:var(--c);font-weight:600;min-width:90px}
+.hci-wa{display:inline-flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-family:var(--sans);font-size:clamp(.78rem,1.4vw,.92rem);font-weight:700;padding:clamp(.7rem,1.3vw,.9rem) clamp(1.2rem,2.5vw,1.8rem);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .22s;width:fit-content;position:relative;z-index:1}
+.hci-wa:hover{background:#1DA851;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--k);border-top:1px solid rgba(245,197,24,.12);padding:clamp(1rem,2vw,1.5rem) clamp(1rem,3vw,3rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.ft-logo img{height:46px;object-fit:contain;display:block}
+.ft-txt{font-family:var(--sans);font-size:clamp(.65rem,1.2vw,.78rem);letter-spacing:.18em;text-transform:uppercase;color:rgba(240,247,238,.2)}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:300;width:62px;height:62px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,background .2s}
+.wa-float:hover{transform:scale(1.1);background:#1DA851}
+@media(max-width:640px){.wa-float{width:54px;height:54px;bottom:1.2rem;right:1.2rem}}
+
+.greca-prehispanica{display:block;width:100%;height:40px;flex-shrink:0}
+</style>
+</head>
+<body>
+</head>
+<body>
+
+<div id="cs"></div>
+<div id="cr"></div>
+
+<nav id="nav"><div class="nav-inner">
+  <div class="nav-logo">
+    <img src="JamerO.png" alt="Jamer Industrial">
+  </div>
+  <div class="nav-center" id="nav-center">Elige tu catálogo</div>
+  <a class="nav-wa" href="https://wa.me/5215500000000" target="_blank">Cotizar</a>
+</div></nav>
+<svg class="greca-prehispanica" width="100%" viewBox="0 0 680 40" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="40" fill="#0A0F0C"/>
+<defs>
+  <pattern id="gp1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect x="0"  y="0"  width="40" height="4"  fill="#2E7D1E"/>
+    <rect x="36" y="0"  width="4"  height="40" fill="#2E7D1E"/>
+    <rect x="0"  y="36" width="40" height="4"  fill="#2E7D1E"/>
+    <rect x="0"  y="0"  width="4"  height="40" fill="#2E7D1E"/>
+    <rect x="8"  y="8"  width="24" height="4"  fill="#E4007C"/>
+    <rect x="28" y="8"  width="4"  height="20" fill="#E4007C"/>
+    <rect x="8"  y="24" width="20" height="4"  fill="#E4007C"/>
+    <rect x="8"  y="8"  width="4"  height="20" fill="#E4007C"/>
+    <rect x="16" y="16" width="8"  height="4"  fill="#F5C518"/>
+    <rect x="20" y="16" width="4"  height="8"  fill="#F5C518"/>
+    <rect x="16" y="16" width="4"  height="4"  fill="#5CB82E"/>
+  </pattern>
+</defs>
+<rect width="680" height="40" fill="url(#gp1)"/>
+<rect x="0" y="0"  width="680" height="2" fill="#F5C518" opacity="0.5"/>
+<rect x="0" y="38" width="680" height="2" fill="#F5C518" opacity="0.5"/>
+</svg><svg class="greca-prehispanica" width="100%" viewBox="0 0 680 40" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="40" fill="#0A0F0C"/>
+<defs>
+  <pattern id="gp2" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect x="0"  y="0"  width="40" height="4"  fill="#2E7D1E"/>
+    <rect x="36" y="0"  width="4"  height="40" fill="#2E7D1E"/>
+    <rect x="0"  y="36" width="40" height="4"  fill="#2E7D1E"/>
+    <rect x="0"  y="0"  width="4"  height="40" fill="#2E7D1E"/>
+    <rect x="8"  y="8"  width="24" height="4"  fill="#E4007C"/>
+    <rect x="28" y="8"  width="4"  height="20" fill="#E4007C"/>
+    <rect x="8"  y="24" width="20" height="4"  fill="#E4007C"/>
+    <rect x="8"  y="8"  width="4"  height="20" fill="#E4007C"/>
+    <rect x="16" y="16" width="8"  height="4"  fill="#F5C518"/>
+    <rect x="20" y="16" width="4"  height="8"  fill="#F5C518"/>
+    <rect x="16" y="16" width="4"  height="4"  fill="#5CB82E"/>
+  </pattern>
+</defs>
+<rect width="680" height="40" fill="url(#gp2)"/>
+<rect x="0" y="0"  width="680" height="2" fill="#F5C518" opacity="0.5"/>
+<rect x="0" y="38" width="680" height="2" fill="#F5C518" opacity="0.5"/>
+</svg></div>
+
+<div id="pantalla-seleccion">
+  <div class="sel-hero">
+    <div class="sel-eyebrow">Catálogos Mayoreo 2026</div>
+    <div class="sel-logo-wrap">
+      <img src="JamerO.png" alt="Jamer Industrial">
+    </div>
+    <div class="sel-sub">Fábrica de bolsas plásticas · Hecho en México<br>Desde 5 kg · IVA incluido · Entrega inmediata</div>
+    <div class="sel-hint">Elige una colección</div>
+  </div>
+  <div class="sel-catalogs">
+    <div class="sel-catalogs-title">Nuestras colecciones</div>
+    <div class="sel-revistas">
+
+
+    <!-- BENGALI -->
+    <div class="revista-card" onclick="abrirCatalogo(0)">
+      <div class="rc-img">
+        <img src="img1.jpeg" alt="Bengali">
+        <div class="rc-overlay"></div>
+        <div class="rc-num">01</div>
+      </div>
+      <div class="rc-greca"></div>
+      <div class="rc-info">
+        <div class="rc-coleccion">Colección</div>
+        <div class="rc-nombre">Beng<i>ali</i></div>
+        <div class="rc-sub">El tigre</div>
+        <div class="rc-cta">Ver catálogo</div>
+      </div>
+    </div>
+
+    <!-- CHITA -->
+    <div class="revista-card" onclick="abrirCatalogo(1)">
+      <div class="rc-img">
+        <img src="img2.jpeg" alt="Chita">
+        <div class="rc-overlay"></div>
+        <div class="rc-num">02</div>
+      </div>
+      <div class="rc-greca"></div>
+      <div class="rc-info">
+        <div class="rc-coleccion">Colección</div>
+        <div class="rc-nombre">Chi<i>ta</i></div>
+        <div class="rc-sub">El guepardo</div>
+        <div class="rc-cta">Ver catálogo</div>
+      </div>
+    </div>
+
+    <!-- PANTERA -->
+    <div class="revista-card" onclick="abrirCatalogo(2)">
+      <div class="rc-img">
+        <img src="img3.jpeg" alt="Pantera">
+        <div class="rc-overlay"></div>
+        <div class="rc-num">03</div>
+      </div>
+      <div class="rc-greca"></div>
+      <div class="rc-info">
+        <div class="rc-coleccion">Colección</div>
+        <div class="rc-nombre">Pant<i>era</i></div>
+        <div class="rc-sub">La pantera</div>
+        <div class="rc-cta">Ver catálogo</div>
+      </div>
+    </div>
+
+    </div><!-- /sel-revistas -->
+  </div><!-- /sel-catalogs -->
+</div><!-- /pantalla-seleccion -->
+
+<div id="pantalla-catalogo">
+
+  <button id="btn-volver" onclick="volverSeleccion()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Volver a catálogos
+    <span class="bv-sep">·</span>
+    <span id="cat-titulo-barra">Bengali</span>
+  </button>
+
+  <div id="nav-flechas">
+    <button class="flecha oculta" id="btnPrev" onclick="irHoja(cur-1)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D0B08" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <span>Anterior</span>
+    </button>
+    <button class="flecha" id="btnNext" onclick="irHoja(cur+1)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D0B08" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <span>Siguiente</span>
+    </button>
+  </div>
+
+  <div id="paginador">
+    <div class="pag-dot on"  data-n="0"></div>
+    <div class="pag-dot"     data-n="1"></div>
+    <div class="pag-dot"     data-n="2"></div>
+    <div class="pag-dot"     data-n="3"></div>
+    <div class="pag-dot"     data-n="4"></div>
+    <span class="pag-lbl" id="pagLbl">Portada</span>
+  </div>
+
+  <div id="stage">
+
+    <!-- HOJA 0: PORTADA (el nombre cambia según catálogo) -->
+    <div class="hoja vis" id="h0">
+      <div class="h-portada">
+        <div class="port-txt">
+          <div>
+            <div class="port-ojo">Jamer Industrial · México</div>
+            <div class="port-titulo"><img src="JamerO.png" alt="Jamer Industrial" style="max-width:min(440px,92%);width:100%;object-fit:contain;display:block;margin:0 auto 1rem"></div>
+            <div class="port-coleccion" id="port-coleccion">Bengali</div>
+            <div class="port-sub" id="port-sub">El tigre · Colección 2026</div>
+            <div class="port-rule"></div>
+            <div class="port-datos">
+              <div class="port-dato">4 productos disponibles</div>
+              <div class="port-dato">3 colores por producto</div>
+              <div class="port-dato">Desde 5 kg · IVA incluido</div>
+              <div class="port-dato">Entrega inmediata · Todo México</div>
+            </div>
+          </div>
+          <div class="port-year">2026</div>
+        </div>
+        <div class="port-img">
+          <img id="port-img" src="img1.jpeg" alt="Portada">
+          <div class="port-img-overlay"></div>
+        </div>
+      </div>
+      <span class="folio">01</span>
+    </div>
+
+    <!-- HOJA 1: BOLSA CHICA -->
+    <div class="hoja" id="h1">
+      <div class="h-prod">
+        <div class="hp-img">
+          <div class="hp-tag">MÁS VENDIDA</div>
+          <div class="hp-bignum">01</div>
+          <img id="i0" src="img1.jpeg" alt="Bolsa Chica">
+          <div class="hp-caption">
+            <div class="hp-cap-ref">PM-001 · Línea Comercial</div>
+            <div class="hp-cap-nombre">Bolsa Chica</div>
+          </div>
+          <span class="folio folio-l">02</span>
+        </div>
+        <div class="hp-txt">
+          <div class="hp-inner">
+            <div class="hp-head">
+              <div class="hp-ref">PM-001 · Jamer Industrial · 2026</div>
+              <div class="hp-nombre">Bolsa<em>Chica</em></div>
+            </div>
+            <div class="hp-precio"><span class="hp-monto">$85</span><span class="hp-u">/kg</span><span class="hp-nota">Desde 5 kg<br>IVA incluido</span></div>
+            <div class="hp-col">
+              <span class="hp-col-lbl">Color</span>
+              <div class="hp-swatches">
+              <button class="sw on" style="background:#FFFFFF;border:1px solid #ccc;" data-img="img1.jpeg" data-id="0" title="Blanca"></button>
+              <button class="sw" style="background:#1565C0;" data-img="img2.jpeg" data-id="0" title="Azul"></button>
+              <button class="sw" style="background:#2E7D1E;" data-img="img3.jpeg" data-id="0" title="Verde"></button>
+              <button class="sw" style="background:#C0392B;" data-img="img4.jpeg" data-id="0" title="Rojo"></button>
+              <button class="sw" style="background:#E67E22;" data-img="img5.jpeg" data-id="0" title="Naranja"></button>
+              <button class="sw" style="background:#F1C40F;" data-img="img6.jpeg" data-id="0" title="Amarilla"></button>
+            </div>
+            </div>
+            <div class="hp-specs">
+              <div class="hp-specs-t">Especificaciones técnicas</div>
+              <div class="spec"><span class="sk">Capacidad</span><span class="sv">3 kg</span></div>
+              <div class="spec"><span class="sk">Medidas</span><span class="sv">30 × 50 cm</span></div>
+              <div class="spec"><span class="sk">Material</span><span class="sv">Polietileno HDPE</span></div>
+              <div class="spec"><span class="sk">Presentación</span><span class="sv">Por kilo / caja</span></div>
+              <div class="spec"><span class="sk">Mínimo</span><span class="sv">5 kg</span></div>
+            </div>
+            <p class="hp-desc">Ideal para tiendas de abarrotes, farmacias y pequeños comercios. Alta cantidad por caja.</p>
+            <div class="hp-cta">
+              <a class="hp-wa" href="https://wa.me/5215500000000?text=Cotizar+Bolsa+Chica" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.386A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.517-5.16-1.418l-.37-.22-3.882.822.826-3.786-.24-.383A9.932 9.932 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Cotizar por WhatsApp
+              </a>
+              <span class="hp-nota-c">Lun–Sáb · 8–19 h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="folio">03</span>
+    </div>
+
+    <!-- HOJA 2: BOLSA MEDIANA (flip) -->
+    <div class="hoja" id="h2">
+      <div class="h-prod flip">
+        <div class="hp-txt">
+          <div class="hp-inner">
+            <div class="hp-head">
+              <div class="hp-ref">PM-002 · Jamer Industrial · 2026</div>
+              <div class="hp-nombre">Bolsa<em>Mediana</em></div>
+            </div>
+            <div class="hp-precio"><span class="hp-monto">$105</span><span class="hp-u">/kg</span><span class="hp-nota">Desde 5 kg<br>IVA incluido</span></div>
+            <div class="hp-col">
+              <span class="hp-col-lbl">Color</span>
+              <div class="hp-swatches">
+              <button class="sw on" style="background:#FFFFFF;border:1px solid #ccc;" data-img="img1.jpeg" data-id="1" title="Blanca"></button>
+              <button class="sw" style="background:#1565C0;" data-img="img2.jpeg" data-id="1" title="Azul"></button>
+              <button class="sw" style="background:#2E7D1E;" data-img="img3.jpeg" data-id="1" title="Verde"></button>
+              <button class="sw" style="background:#C0392B;" data-img="img4.jpeg" data-id="1" title="Rojo"></button>
+              <button class="sw" style="background:#E67E22;" data-img="img5.jpeg" data-id="1" title="Naranja"></button>
+              <button class="sw" style="background:#F1C40F;" data-img="img6.jpeg" data-id="1" title="Amarilla"></button>
+            </div>
+            </div>
+            <div class="hp-specs">
+              <div class="hp-specs-t">Especificaciones técnicas</div>
+              <div class="spec"><span class="sk">Capacidad</span><span class="sv">8 kg</span></div>
+              <div class="spec"><span class="sk">Medidas</span><span class="sv">40 × 65 cm</span></div>
+              <div class="spec"><span class="sk">Material</span><span class="sv">HDPE Reforzado</span></div>
+              <div class="spec"><span class="sk">Presentación</span><span class="sv">Por kilo / caja</span></div>
+              <div class="spec"><span class="sk">Mínimo</span><span class="sv">5 kg</span></div>
+            </div>
+            <p class="hp-desc">Para mercados, fruterías y ferreterías. Calibre reforzado, asas largas.</p>
+            <div class="hp-cta">
+              <a class="hp-wa" href="https://wa.me/5215500000000?text=Cotizar+Bolsa+Mediana" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.386A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.517-5.16-1.418l-.37-.22-3.882.822.826-3.786-.24-.383A9.932 9.932 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Cotizar por WhatsApp
+              </a>
+              <span class="hp-nota-c">Lun–Sáb · 8–19 h</span>
+            </div>
+          </div>
+        </div>
+        <div class="hp-img">
+          <div class="hp-tag">REFORZADA</div>
+          <div class="hp-bignum">02</div>
+          <img id="i1" src="img4.jpeg" alt="Bolsa Mediana">
+          <div class="hp-caption">
+            <div class="hp-cap-ref">PM-002 · Línea Comercial</div>
+            <div class="hp-cap-nombre">Bolsa Mediana</div>
+          </div>
+          <span class="folio">04</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOJA 3: BOLSA GRANDE -->
+    <div class="hoja" id="h3">
+      <div class="h-prod">
+        <div class="hp-img">
+          <div class="hp-tag">ALTO VOLUMEN</div>
+          <div class="hp-bignum">03</div>
+          <img id="i2" src="img1.jpeg" alt="Bolsa Grande">
+          <div class="hp-caption">
+            <div class="hp-cap-ref">PM-003 · Línea Industrial</div>
+            <div class="hp-cap-nombre">Bolsa Grande</div>
+          </div>
+          <span class="folio folio-l">05</span>
+        </div>
+        <div class="hp-txt">
+          <div class="hp-inner">
+            <div class="hp-head">
+              <div class="hp-ref">PM-003 · Jamer Industrial · 2026</div>
+              <div class="hp-nombre">Bolsa<em>Grande</em></div>
+            </div>
+            <div class="hp-precio"><span class="hp-monto">$130</span><span class="hp-u">/kg</span><span class="hp-nota">Desde 10 kg<br>IVA incluido</span></div>
+            <div class="hp-col">
+              <span class="hp-col-lbl">Color</span>
+              <div class="hp-swatches">
+              <button class="sw on" style="background:#FFFFFF;border:1px solid #ccc;" data-img="img1.jpeg" data-id="2" title="Blanca"></button>
+              <button class="sw" style="background:#1565C0;" data-img="img2.jpeg" data-id="2" title="Azul"></button>
+              <button class="sw" style="background:#2E7D1E;" data-img="img3.jpeg" data-id="2" title="Verde"></button>
+              <button class="sw" style="background:#C0392B;" data-img="img4.jpeg" data-id="2" title="Rojo"></button>
+              <button class="sw" style="background:#E67E22;" data-img="img5.jpeg" data-id="2" title="Naranja"></button>
+              <button class="sw" style="background:#F1C40F;" data-img="img6.jpeg" data-id="2" title="Amarilla"></button>
+            </div>
+            </div>
+            <div class="hp-specs">
+              <div class="hp-specs-t">Especificaciones técnicas</div>
+              <div class="spec"><span class="sk">Capacidad</span><span class="sv">20 kg</span></div>
+              <div class="spec"><span class="sk">Medidas</span><span class="sv">60 × 90 cm</span></div>
+              <div class="spec"><span class="sk">Material</span><span class="sv">HDPE Extra grueso</span></div>
+              <div class="spec"><span class="sk">Presentación</span><span class="sv">Por caja / pallet</span></div>
+              <div class="spec"><span class="sk">Mínimo</span><span class="sv">10 kg</span></div>
+            </div>
+            <p class="hp-desc">Para centrales de abasto y distribuidoras. Resistencia máxima garantizada.</p>
+            <div class="hp-cta">
+              <a class="hp-wa" href="https://wa.me/5215500000000?text=Cotizar+Bolsa+Grande" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.386A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.517-5.16-1.418l-.37-.22-3.882.822.826-3.786-.24-.383A9.932 9.932 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Cotizar por WhatsApp
+              </a>
+              <span class="hp-nota-c">Lun–Sáb · 8–19 h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="folio">06</span>
+    </div>
+
+    <!-- HOJA 4: CONTACTO -->
+    <div class="hoja" id="h4">
+      <div class="h-contacto">
+        <div class="hc-img">
+          <img id="hc-img" src="img2.jpeg" alt="Contacto">
+        </div>
+        <div class="hc-info">
+          <div class="hci-ojo">¿Listo para ordenar?</div>
+          <div class="hci-titulo">Escríbenos<em>ahora</em></div>
+          <div class="hci-rule"></div>
+          <div class="hci-items">
+            <div class="hci-item"><strong>WhatsApp</strong>+52 155 0000 0000</div>
+            <div class="hci-item"><strong>Web</strong>jamerindustrial.mx</div>
+            <div class="hci-item"><strong>Horario</strong>Lun–Sáb · 8–19 h</div>
+            <div class="hci-item"><strong>Mínimo</strong>5 kg por pedido</div>
+            <div class="hci-item"><strong>IVA</strong>incluido en todos los precios</div>
+          </div>
+          <a class="hci-wa" href="https://wa.me/5215500000000" target="_blank">Cotizar por WhatsApp →</a>
+        </div>
+      </div>
+      <span class="folio">07</span>
+    </div>
+
+  </div><!-- /stage -->
+
+  <footer>
+    <div class="ft-logo"><img src="JamerO.png" alt="Jamer Industrial" style="height:46px;object-fit:contain;display:block"></div>
+    <div class="ft-txt" id="ft-coleccion">Colección Bengali · 2026</div>
+    <div class="ft-txt">IVA incluido · Mínimo 5 kg</div>
+  </footer>
+
+</div><!-- /pantalla-catalogo -->
+
+<a class="wa-float" href="https://wa.me/5215500000000" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.395 5.608L0 24l6.545-1.386A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.517-5.16-1.418l-.37-.22-3.882.822.826-3.786-.24-.383A9.932 9.932 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+// Cursor
+const cs=document.getElementById('cs'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cs.style.left=mx+'px';cs.style.top=my+'px';});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(tick);})();
+
+// Datos de los 3 catálogos
+const CATALOGOS = [
+  { nombre:'Bengali',   sub:'El tigre · Colección 2026',   imgPortada:'img1.jpeg', imgContacto:'img2.jpeg' },
+  { nombre:'Chita',     sub:'El guepardo · Colección 2026', imgPortada:'img2.jpeg', imgContacto:'img3.jpeg' },
+  { nombre:'Pantera',   sub:'La pantera · Colección 2026',  imgPortada:'img3.jpeg', imgContacto:'img4.jpeg' },
+];
+const HOJAS_NOMBRES = ['Portada','Bolsa Chica','Bolsa Mediana','Bolsa Grande','Contacto'];
+const TOTAL_HOJAS = 5;
+let cur = 0;
+
+// Abrir un catálogo
+function abrirCatalogo(idx) {
+  const cat = CATALOGOS[idx];
+  // Actualizar portada
+  document.getElementById('port-coleccion').textContent = cat.nombre;
+  document.getElementById('port-sub').textContent       = cat.sub;
+  document.getElementById('port-img').src               = cat.imgPortada;
+  document.getElementById('hc-img').src                 = cat.imgContacto;
+  document.getElementById('cat-titulo-barra').textContent = cat.nombre;
+  document.getElementById('ft-coleccion').textContent   = 'Colección ' + cat.nombre + ' · 2026';
+  document.getElementById('nav-center').textContent     = 'Colección ' + cat.nombre;
+
+  // Mostrar catálogo, ocultar selección
+  document.getElementById('pantalla-seleccion').style.display = 'none';
+  document.getElementById('pantalla-catalogo').style.display  = 'block';
+
+  // Ir a primera hoja
+  irHoja(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Volver a selección
+function volverSeleccion() {
+  document.getElementById('pantalla-catalogo').style.display  = 'none';
+  document.getElementById('pantalla-seleccion').style.display = 'flex';
+  document.getElementById('nav-center').textContent = 'Elige tu catálogo';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+window.volverSeleccion = volverSeleccion;
+window.abrirCatalogo  = abrirCatalogo;
+
+// Navegación entre hojas
+function irHoja(n) {
+  n = ((n % TOTAL_HOJAS) + TOTAL_HOJAS) % TOTAL_HOJAS;
+  document.querySelectorAll('.hoja').forEach((h,i)=>{
+    h.classList.remove('vis');
+    if(i===n){ void h.offsetWidth; h.classList.add('vis'); }
+  });
+  cur = n;
+  document.getElementById('btnPrev').classList.toggle('oculta', n===0);
+  document.getElementById('btnNext').classList.toggle('oculta', n===TOTAL_HOJAS-1);
+  document.querySelectorAll('.pag-dot').forEach((d,i)=>d.classList.toggle('on',i===n));
+  document.getElementById('pagLbl').textContent = HOJAS_NOMBRES[n];
+  document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.irHoja = irHoja;
+
+// Swatches
+document.querySelectorAll('.sw').forEach(sw=>{
+  sw.addEventListener('click',()=>{
+    const id=+sw.dataset.id;
+    document.querySelectorAll('.sw[data-id="'+id+'"]').forEach(s=>s.classList.remove('on'));
+    sw.classList.add('on');
+    document.getElementById('i'+id).src=sw.dataset.img;
+  });
+});
+
+// Swipe
+let sx=0;
+document.getElementById('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+document.getElementById('stage').addEventListener('touchend',e=>{
+  const dx=sx-e.changedTouches[0].clientX;
+  if(Math.abs(dx)>44) irHoja(dx>0?cur+1:cur-1);
+});
+
+// Teclado
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('pantalla-catalogo').style.display==='block'){
+    if(e.key==='ArrowRight') irHoja(cur+1);
+    if(e.key==='ArrowLeft')  irHoja(cur-1);
+    if(e.key==='Escape')     volverSeleccion();
+  }
+});
+</script>
+</body>
+</html>
